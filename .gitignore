@@ -1,0 +1,26 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Templates and recorded data
+assets/templates/*
+!assets/templates/.gitkeep
+
+# Bags
+*.mcap
+bags/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store

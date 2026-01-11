@@ -1,0 +1,11 @@
+linemod_tracker_node:
+  ros__parameters:
+    use_sim_time: true
+    color_topic: "/camera/color/image_raw/compressed"
+    depth_topic: "/camera/depth/image_raw/compressed"
+    camera_info_topic: "/camera/color/camera_info"
+    camera_frame: "camera_color_optical_frame"
+    object_frame: "tracked_object"
+    sync_queue_size: 20
+    sync_slop: 0.05
+    log_every_n_frames: 30
