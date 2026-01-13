@@ -18,6 +18,13 @@ assets/templates/*
 # Bags
 *.mcap
 bags/
+*.db3
+
+
+# Templates (don't commit recorded templates)
+src/object_tracking_linemod/assets/templates/*
+!src/object_tracking_linemod/assets/templates/.gitkeep
+
 
 # VS Code
 .vscode/

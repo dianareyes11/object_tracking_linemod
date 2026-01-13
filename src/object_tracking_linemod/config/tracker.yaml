@@ -7,9 +7,9 @@ linemod_tracker_node:
     record_templates: false
     record_max_templates: 20
     record_every_n_frames: 30
-    record_mode: "auto"          # <-- use manual on Monday
-    interactive_roi: false          # <-- click-drag ROI once
-    debug_cv_window: false          # <-- show OpenCV window for ROI/capture
+    record_mode: "manual"          # <-- use manual on Monday
+    interactive_roi: true          # <-- click-drag ROI once
+    debug_cv_window: true          # <-- show OpenCV window for ROI/capture
 
     publish_pose_when_no_match: true
     publish_status: true

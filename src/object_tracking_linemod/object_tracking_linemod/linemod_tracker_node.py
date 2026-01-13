@@ -142,6 +142,7 @@ class LinemodTrackerNode(Node):
         # =========================
         self.detector = cv2.linemod.getDefaultLINEMOD()
         self._have_templates = self._load_templates_from_disk()
+        self.get_logger().info(f"_have_templates after load: {self._have_templates} | detector.numTemplates()={self.detector.numTemplates()}")
 
         # =========================
         # 6) Logging summary
@@ -482,16 +483,37 @@ class LinemodTrackerNode(Node):
 
             # Show a small window for manual capture / confirmation
             key = -1
-            if self.debug_cv_window and self.record_mode == "manual":
-                view = color.copy()
-                # draw ROI box for the operator
-                if roi_box is not None:
-                    x, y, rw, rh = roi_box
-                    cv2.rectangle(view, (x, y), (x + rw, y + rh), (255, 0, 0), 2)
-                cv2.putText(view, "MANUAL CAPTURE: press 'c' to capture, 'q' to stop", (10, 30),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
-                cv2.imshow("LINEMOD Template Capture", view)
-                key = cv2.waitKey(1) & 0xFF
+            
+        if self.debug_cv_window and self.record_mode == "manual":
+            view = color.copy()
+
+            # draw ROI box for the operator
+            if roi_box is not None:
+                x, y, rw, rh = roi_box
+                cv2.rectangle(view, (x, y), (x + rw, y + rh), (255, 0, 0), 2)
+
+            cv2.putText(
+                view,
+                "MANUAL: c=capture, r=reselect ROI, q=stop",
+                (10, 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.8,
+                (0, 255, 0),
+                2,
+            )
+
+            cv2.imshow("LINEMOD Template Capture", view)
+            key = cv2.waitKey(1) & 0xFF
+
+            # --- NEW: allow ROI reselection during manual capture ---
+            if key == ord('r'):
+                self._roi_selected_this_run = False
+                self._ensure_roi_selected(color)
+                roi_box = (
+                    (self.roi_x, self.roi_y, self.roi_w, self.roi_h)
+                    if (self.roi_w > 0 and self.roi_h > 0)
+                    else None
+                )
 
             capture_now = False
             if self.record_mode == "auto":
