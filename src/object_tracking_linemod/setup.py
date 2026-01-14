@@ -29,6 +29,8 @@ setup(
     entry_points={
         'console_scripts': [
             'linemod_tracker_node = object_tracking_linemod.linemod_tracker_node:main',
+            'linemod_template_recorder = object_tracking_linemod.linemod_template_recorder_node:main',
+            'linemod_matcher = object_tracking_linemod.linemod_matcher_node:main',
         ],
     },
 )
